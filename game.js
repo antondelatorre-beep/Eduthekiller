@@ -54,7 +54,7 @@ const obj=t=>$('obj').textContent='▶ '+t,fade=(o,t)=>{$('fade').style.opacity=
 function msg(t,ms=2800){$('msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',ms)}
 let ch=null,dT=0;
 function say(w,t,b,cb,ms){const d=$('dlg');clearTimeout(dT);d.innerHTML='<b>'+w+':</b> '+t;d.style.display='block';
- if(b){frozen=1;document.exitPointerLock();let u=0;const k=document.createElement('button');k.textContent='▶ '+b;const go=()=>{if(u)return;u=1;ch=null;d.style.display='none';frozen=0;if(!('ontouchstart' in window))$('c').requestPointerLock();cb()};k.onclick=go;d.appendChild(k);ch=go}
+ if(b){frozen=1;document.exitPointerLock();let u=0;const go=()=>{if(u)return;u=1;ch=null;clearTimeout(dT);d.style.display='none';frozen=0;if(!('ontouchstart' in window))$('c').requestPointerLock();cb()};ch=go;dT=setTimeout(()=>{if(u)return;d.innerHTML+='<br><b>You:</b> '+b;dT=setTimeout(go,2800)},2200)}
  else dT=setTimeout(()=>d.style.display='none',ms||4000)}
 function clr(){if(W)S.remove(W);W=new T.Group();S.add(W);items=[];col=[];e=null;car=null;hid=null;$('hide').style.display='none'}
 const sol=(x,z)=>{const r=grid[Math.floor(z/4)];return !r||r[Math.floor(x/4)]!==0};
