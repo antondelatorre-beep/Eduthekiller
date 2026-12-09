@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: edu-the-killer
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js

@@ -1,0 +1,55 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>EDU THE KILLER</title>
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Comic Sans MS","Chalkboard SE","Marker Felt",cursive;color:#fff}
+#c{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.o{position:fixed;pointer-events:none;text-shadow:2px 2px 0 #000,-2px -2px 0 #000,2px -2px 0 #000,-2px 2px 0 #000}
+#obj{top:10px;left:0;right:0;text-align:center;font-size:15px;padding:0 90px}
+#bars{top:46px;left:10px;width:130px}
+.b{height:15px;border:3px solid #fff;margin-bottom:8px;background:#000;position:relative}.b i{display:block;height:100%;background:#fff}
+.b::after{content:attr(data-l);position:absolute;left:3px;top:-1px;font-size:10px;line-height:15px;color:#fff;mix-blend-mode:difference}
+#code{top:46px;right:10px;font-size:20px;display:none}
+#hint{bottom:175px;left:0;right:0;text-align:center;font-size:20px}
+#msg{top:28%;left:0;right:0;text-align:center;font-size:21px;padding:0 20px}
+.btn{background:#fff;color:#000;border:4px solid #000;font:inherit;font-size:19px;padding:10px 20px;border-radius:14px 4px 14px 4px;margin-top:10px;cursor:pointer;pointer-events:auto}
+#dlg{position:fixed;bottom:165px;left:4%;right:4%;background:#fff;color:#000;border:4px solid #000;border-radius:16px 4px 16px 4px;padding:12px 14px;font-size:17px;display:none;z-index:5;text-align:left}
+#dlg button{display:block;background:#000;color:#fff;border:0;font:inherit;padding:10px 14px;margin-top:10px;border-radius:8px;width:100%;font-size:17px}
+#fade{inset:0;background:#000;opacity:0;transition:opacity .6s;display:flex;align-items:center;justify-content:center;font-size:38px;z-index:3}
+#hide{inset:0;display:none;z-index:2;background:linear-gradient(90deg,#000 26%,#0000 26% 74%,#000 74%),repeating-linear-gradient(0deg,#000 0 18px,#0000 18px 26px)}
+.full{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:20px}
+#menu{background:#fff;color:#000;z-index:9}#menu h1{font-size:clamp(34px,9vw,70px);margin:6px;letter-spacing:2px;-webkit-text-stroke:2px #000}
+#menu p{max-width:520px;font-size:14px;line-height:1.4;margin:6px}
+#scare{display:none;background:#fff;color:#000;z-index:8}#scare img{width:min(90vw,80vh);animation:sk .08s infinite}
+@keyframes sk{0%{transform:translate(6px,4px) scale(1.05)}50%{transform:translate(-6px,-4px) scale(1.12)}100%{transform:translate(4px,-6px) scale(1.05)}}
+#retry{display:none}
+#end{display:none;background:#000;z-index:9}#end h1{font-size:clamp(30px,8vw,60px);margin:6px}
+#kp{display:none;background:#000d;z-index:7}#kd{font-size:56px;letter-spacing:10px;margin-bottom:10px}#kk{display:grid;grid-template-columns:repeat(3,74px);gap:8px}#kk button{height:62px;font-size:26px}
+#tc{display:none}
+input{-webkit-user-select:text;user-select:text}#mp input{font:inherit;font-size:20px;padding:8px;border:4px solid #000;border-radius:10px 3px;text-align:center;margin:4px;width:230px;background:#fff;color:#000}#mp #rc{width:110px;text-transform:uppercase}#mp h2{margin:4px;font-size:34px}#mp p{font-size:14px;margin:8px}#mst{display:none}
+#tc button{position:fixed;z-index:4;pointer-events:auto;touch-action:none;background:#fff3;border:3px solid #fff;color:#fff;border-radius:50%;font:inherit;font-size:15px;width:66px;height:66px;padding:0}
+</style></head><body>
+<canvas id="c"></canvas>
+<div id="obj" class="o"></div>
+<div id="bars" class="o"><div class="b" data-l="STAMINA"><i id="sb"></i></div><div class="b" data-l="BATTERY"><i id="bb"></i></div></div>
+<div id="code" class="o"></div><div id="hint" class="o"></div><div id="msg" class="o"></div>
+<div id="hide" class="o"></div><div id="fade" class="o"></div>
+<div id="dlg"></div>
+<div id="kp" class="full"><div id="kd">___</div><div id="kk"></div><button id="kx" class="btn">CLOSE</button></div>
+<div id="tc">
+<button data-k="fw" style="left:84px;bottom:150px">▲</button><button data-k="lt" style="left:14px;bottom:82px">◀</button><button data-k="rt" style="left:154px;bottom:82px">▶</button><button data-k="bk" style="left:84px;bottom:14px">▼</button>
+<button data-k="jump" style="right:14px;bottom:100px">JUMP</button><button data-k="run" style="right:90px;bottom:14px">RUN</button><button id="bu" style="right:14px;bottom:14px;background:#fff6">USE</button><button id="bl" style="right:100px;bottom:100px">💡</button>
+</div>
+<div id="scare" class="full"><img id="sf" alt=""><button id="retry" class="btn">TRY AGAIN</button></div>
+<div id="end" class="full"><h1>YOU ESCAPED.</h1><p>...for now. Edu is still out there, kuya.</p><button class="btn" onclick="location.reload()">PLAY AGAIN</button></div>
+<div id="mp" class="full" style="display:none;background:#fff;color:#000;z-index:9"><h2>MULTIPLAYER (up to 6)</h2>
+<div id="lf"><input id="pn" maxlength="12" placeholder="Your name"><br><button id="mcr" class="btn">CREATE SERVER</button><div style="margin-top:14px">or join a friend:<br><input id="rc" maxlength="4" placeholder="CODE"> <button id="mjn" class="btn">JOIN</button></div></div>
+<div id="lr" style="display:none"><div>Server code</div><div id="rcode" style="font-size:64px;letter-spacing:8px"></div><div id="rl" style="font-size:12px;word-break:break-all"></div><div id="pl" style="font-size:21px;margin:12px;line-height:1.5"></div><button id="mst" class="btn">START GAME</button></div>
+<p id="mps"></p><button id="mbk" class="btn">BACK</button></div>
+<div id="menu" class="full"><img id="mf" width="170" alt=""><h1>EDU THE KILLER</h1>
+<p>Get water. Don't look back. Escape the canals.</p>
+<p>PC: WASD/arrows move · Shift run · Space jump · E use / hide · F flashlight · mouse look (click the game)<br>Mobile: on-screen buttons, drag the screen to look.</p>
+<button id="go" class="btn">LOADING...</button><button id="mpb" class="btn" disabled>MULTIPLAYER (up to 6)</button></div>
+<script>
+function ld(u,ok,no){var s=document.createElement('script');s.src=u;s.onload=ok;s.onerror=no;document.body.appendChild(s)}
+ld('https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js',function(){ld('game.js')},function(){ld('https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js',function(){ld('game.js')},function(){document.getElementById('go').textContent='Could not load three.js - check your connection and refresh'})});
+</script></body></html>
