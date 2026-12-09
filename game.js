@@ -17,21 +17,26 @@ x.strokeStyle='#222';x.lineWidth=3;x.strokeRect(1,1,126,126);const t=new T.Canva
 
 /* ---------- Edu ---------- */
 const FC=document.createElement('canvas');FC.width=FC.height=256;
-(()=>{const x=FC.getContext('2d');x.lineWidth=6;x.lineCap='round';x.strokeStyle='#000';
-[[78,80],[178,80]].forEach(([a,b])=>{x.fillStyle='#fff';x.beginPath();x.ellipse(a,b,26,14,0,0,7);x.fill();x.stroke();x.fillStyle='#000';x.beginPath();x.arc(a+8,b+3,6,0,7);x.fill()});
-x.beginPath();x.arc(128,125,16,0,7);x.stroke();x.beginPath();x.moveTo(128,92);x.lineTo(128,108);x.stroke();
-x.fillStyle='#fff';x.beginPath();x.moveTo(40,150);x.quadraticCurveTo(128,290,216,140);x.quadraticCurveTo(128,175,40,150);x.fill();x.stroke();
-x.lineWidth=4;for(let i=84;i<190;i+=17){x.beginPath();x.moveTo(i,166);x.lineTo(i+2,205);x.stroke()}x.beginPath();x.moveTo(70,184);x.lineTo(190,178);x.stroke()})();
+(()=>{const x=FC.getContext('2d');x.lineCap='round';x.strokeStyle='#000';
+[[70,96],[186,90]].forEach(([a,b])=>{x.fillStyle='#fff';x.lineWidth=5;x.beginPath();x.ellipse(a,b,30,15,0,0,7);x.fill();x.stroke();x.fillStyle='#000';x.beginPath();x.arc(a+12,b+3,7,0,7);x.fill();x.lineWidth=10;x.beginPath();x.ellipse(a,b,30,15,0,PI,PI*2);x.stroke()});
+x.lineWidth=5;x.beginPath();x.ellipse(128,142,30,24,0,0,7);x.stroke();[-13,13].forEach(d=>{x.beginPath();x.arc(128+d,148,7,PI,PI*2);x.stroke()});x.beginPath();x.moveTo(118,100);x.lineTo(120,120);x.moveTo(138,100);x.lineTo(136,120);x.stroke();
+const mo=()=>{x.beginPath();x.moveTo(34,172);x.quadraticCurveTo(128,300,220,160);x.quadraticCurveTo(128,205,34,172)};
+mo();x.fillStyle='#fff';x.fill();x.save();x.clip();x.lineWidth=4;for(let i=46;i<220;i+=18){x.beginPath();x.moveTo(i,150);x.lineTo(i,260);x.stroke()}x.beginPath();x.moveTo(30,196);x.quadraticCurveTo(128,225,224,184);x.stroke();x.restore();x.lineWidth=6;mo();x.stroke()})();
 const FM=new T.MeshBasicMaterial({map:new T.CanvasTexture(FC),transparent:true});
 $('mf').src=$('sf').src=FC.toDataURL();
-function mkEdu(){const g=new T.Group(),b=(w,h,d,c,x,y,z)=>M(new T.BoxGeometry(w,h,d),c,x,y,z,1.1);
-g.add(b(.95,.95,.5,0xffffff,0,1.12,0));g.add(b(.97,.3,.52,0x111111,0,.55,0));
-const h=new T.Group();h.position.y=2.05;const hd=M(new T.SphereGeometry(.5,18,14),0xffffff,0,0,0,1.05);hd.scale.set(1.3,1.1,1);h.add(hd);
-const hr=M(new T.SphereGeometry(.5,18,8,0,PI*2,0,1.15),0x111111,0,.03,-.02,1);hr.scale.set(1.36,1.14,1.05);h.add(hr);
-const fc=new T.Mesh(new T.PlaneGeometry(.85,.85),FM);fc.position.set(0,-.12,.52);h.add(fc);g.add(h);g.h=h;
-const lg=x=>{const l=new T.Group();l.position.set(x,.65,0);l.add(M(new T.CylinderGeometry(.14,.12,.65,8),0xffffff,0,-.32,0,1.12));l.add(M(new T.BoxGeometry(.3,.12,.45),0xffffff,0,-.62,.1,1.12));g.add(l);return l};
-const am=x=>{const a=new T.Group();a.position.set(x,1.5,0);a.add(M(new T.CylinderGeometry(.08,.08,.8,6),0xffffff,0,-.4,0,1.2));g.add(a);return a};
-g.lL=lg(-.25);g.lR=lg(.25);g.aL=am(-.58);g.aR=am(.58);g.aR.add(M(new T.BoxGeometry(.07,.55,.05),0xdddddd,0,-1.05,0,1.3));
+function mkEdu(){const g=new T.Group(),W1=0xffffff,K=0x111111,b=(w,h,d,c,x,y,z,k)=>M(new T.BoxGeometry(w,h,d),c,x,y,z,k||1.1),
+sp=(r,c,x,y,z,sx,sy,sz,k)=>{const o=M(new T.SphereGeometry(r,14,10),c,x,y,z,k===undefined?1.08:k);o.scale.set(sx,sy,sz);return o};
+g.add(b(.9,1,.5,W1,0,1.05,0));g.add(b(.2,.3,.45,W1,-.55,1.42,0));g.add(b(.2,.3,.45,W1,.55,1.42,0));
+g.add(sp(.2,W1,-.22,1.25,.2,1,1,.7));g.add(sp(.2,W1,.22,1.25,.2,1,1,.7));
+g.add(b(1,.3,.54,K,0,.55,0,1.05));g.add(sp(.3,K,0,.4,.05,1.3,.9,.9,1.05));g.add(sp(.5,W1,0,1.55,.02,1.1,.35,.8));
+const h=new T.Group();h.position.y=2;h.add(sp(.5,W1,0,0,0,1.45,1.2,1.05));h.add(sp(.5,W1,0,-.3,.02,1.3,.7,1));
+const hr=M(new T.SphereGeometry(.5,18,8,0,PI*2,0,1.2),K,0,.04,-.04,0);hr.scale.set(1.5,1.28,1.12);h.add(hr);h.add(sp(.3,W1,0,.64,.1,1.2,.18,1,1.15));
+[-1,1].forEach(q=>{h.add(sp(.17,K,q*.72,.12,0,1,1.3,1,0));h.add(sp(.13,W1,q*.77,-.1,0,.8,1.2,.8))});
+const fc=new T.Mesh(new T.PlaneGeometry(1.15,1.15),FM);fc.position.set(0,-.08,.54);h.add(fc);g.add(h);g.h=h;
+const lg=x=>{const l=new T.Group();l.position.set(x,.78,0);l.add(M(new T.CylinderGeometry(.11,.09,.78,8),W1,0,-.39,0,1.15));l.add(b(.34,.1,.46,W1,0,-.73,.1,1.15));for(let i=0;i<4;i++)l.add(b(.07,.07,.1,W1,-.12+i*.08,-.73,.38,1.2));g.add(l);return l};
+const am=x=>{const a=new T.Group();a.position.set(x,1.5,0);a.add(M(new T.CylinderGeometry(.06,.06,.85,6),W1,0,-.43,0,1.25));a.add(sp(.12,W1,0,-.9,0,1,1,1));g.add(a);return a};
+g.lL=lg(-.27);g.lR=lg(.27);g.aL=am(-.62);g.aR=am(.62);g.aL.rotation.z=-.35;g.aR.rotation.z=.15;
+g.aR.add(b(.06,.18,.06,K,0,-1.02,0,1));g.aR.add(b(.03,.55,.2,0xdddddd,0,-1.38,0,1.4));
 g.anim=(t,m)=>{const s=Math.sin(t*9)*.7*m;g.lL.rotation.x=s;g.lR.rotation.x=-s;g.aL.rotation.x=-s;g.aR.rotation.x=-1.5+Math.sin(t*10)*.25*m;g.h.rotation.z=Math.sin(t*5)*(m?.12:.04);g.position.y=Math.abs(Math.sin(t*9))*.08*m};
 g.scale.setScalar(1.1);return g}
 const face=(o,x,z)=>o.rotation.y=Math.atan2(x-o.position.x,z-o.position.z);
@@ -47,7 +52,10 @@ const SP=[[-8,-8],[7,-18],[-7,-27]];
 const NET={on:0,host:0,id:null,ws:null,idx:0};let P={},eT=null,sendT=0;const meT={x:0,z:0,hid:0,run:0,mv:0,dead:0,sh:0,ht:0,roll:-1};
 const obj=t=>$('obj').textContent='▶ '+t,fade=(o,t)=>{$('fade').style.opacity=o;$('fade').textContent=t||''};
 function msg(t,ms=2800){$('msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',ms)}
-function say(w,t,b,cb,ms){const d=$('dlg');d.innerHTML='<b>'+w+':</b> '+t;d.style.display='block';if(b){frozen=1;document.exitPointerLock();const k=document.createElement('button');k.textContent=b;k.onclick=()=>{d.style.display='none';frozen=0;if(!('ontouchstart' in window))$('c').requestPointerLock();cb()};d.appendChild(k)}else setTimeout(()=>d.style.display='none',ms||4000)}
+let ch=null,dT=0;
+function say(w,t,b,cb,ms){const d=$('dlg');clearTimeout(dT);d.innerHTML='<b>'+w+':</b> '+t;d.style.display='block';
+ if(b){frozen=1;document.exitPointerLock();let u=0;const k=document.createElement('button');k.textContent='▶ '+b;const go=()=>{if(u)return;u=1;ch=null;d.style.display='none';frozen=0;if(!('ontouchstart' in window))$('c').requestPointerLock();cb()};k.onclick=go;d.appendChild(k);ch=go}
+ else dT=setTimeout(()=>d.style.display='none',ms||4000)}
 function clr(){if(W)S.remove(W);W=new T.Group();S.add(W);items=[];col=[];e=null;car=null;hid=null;$('hide').style.display='none'}
 const sol=(x,z)=>{const r=grid[Math.floor(z/4)];return !r||r[Math.floor(x/4)]!==0};
 function los(ax,az,bx,bz){const d=Math.hypot(bx-ax,bz-az),n=Math.ceil(d/.6);for(let k=1;k<n;k++){const t=k/n;if(sol(ax+(bx-ax)*t,az+(bz-az)*t))return false}return true}
@@ -151,9 +159,9 @@ function sUpd(dt,t){let bd=9;const c=(d,r,tx,f)=>{if(d<r&&d<bd){bd=d;act={t:tx,f
 
 /* ---------- main loop ---------- */
 function upd(dt,t){act=null;
- if(!frozen&&!hid){const f=(keys.fw?1:0)-(keys.bk?1:0),s=(keys.rt?1:0)-(keys.lt?1:0);moving=f||s;let sp=3.8;const run=keys.run&&moving&&stam>0&&!tired;
+ if(!frozen&&!hid){const f=Math.max(-1,Math.min(1,(keys.fw?1:0)-(keys.bk?1:0)-JY)),s=Math.max(-1,Math.min(1,(keys.rt?1:0)-(keys.lt?1:0)+JX));moving=f||s;let sp=3.8;const run=keys.run&&moving&&stam>0&&!tired;
   if(run){sp=6.5;stam-=28*dt;if(stam<=0)tired=1}else{stam=Math.min(100,stam+14*dt);if(tired&&stam>30)tired=0}
-  if(moving){const l=Math.hypot(f,s),sn=Math.sin(yaw),cs=Math.cos(yaw);mv((-sn*f+cs*s)/l*sp*dt,(-cs*f-sn*s)/l*sp*dt)}
+  if(moving){const l=Math.max(1,Math.hypot(f,s)),sn=Math.sin(yaw),cs=Math.cos(yaw);mv((-sn*f+cs*s)/l*sp*dt,(-cs*f-sn*s)/l*sp*dt)}
   p.vy-=14*dt;p.y+=p.vy*dt;if(p.y<=1.7){p.y=1.7;p.vy=0;if(keys.jump)p.vy=5}}else moving=0;
  C.position.set(p.x,p.y+(moving?Math.sin(t*10)*.04:0),p.z);C.rotation.set(pitch,yaw,0);
  bat=Math.max(0,bat-dt*(lvl==2?.45:.15));if(bat<=0)on=0;fl.intensity=on?2*Math.min(1,bat/15)*((bat<20&&rnd()<.08)?.15:1):0;glow.intensity=on?.3:.1;
@@ -166,7 +174,7 @@ function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000
 /* ---------- input ---------- */
 const KM={KeyW:'fw',ArrowUp:'fw',KeyS:'bk',ArrowDown:'bk',KeyA:'lt',ArrowLeft:'lt',KeyD:'rt',ArrowRight:'rt',ShiftLeft:'run',ShiftRight:'run',Space:'jump'};
 const light=()=>{if(bat>0)on=on?0:1};
-addEventListener('keydown',ev=>{if(KM[ev.code]){keys[KM[ev.code]]=1;ev.preventDefault()}if(st=='play'&&!frozen){if(ev.code=='KeyE')use();if(ev.code=='KeyF')light()}});
+addEventListener('keydown',ev=>{if(ch&&(ev.code=='Enter'||ev.code=='Digit1'))ch();if(KM[ev.code]){keys[KM[ev.code]]=1;ev.preventDefault()}if(st=='play'&&!frozen){if(ev.code=='KeyE')use();if(ev.code=='KeyF')light()}});
 addEventListener('keyup',ev=>{if(KM[ev.code])keys[KM[ev.code]]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 const look=(dx,dy)=>{if(frozen)return;yaw-=dx;pitch=Math.max(-1.4,Math.min(1.4,pitch-dy))};let tid=null,lx=0,ly=0;const cv=$('c');
 cv.addEventListener('pointerdown',ev=>{if(ev.pointerType=='touch'){if(tid===null){tid=ev.pointerId;lx=ev.clientX;ly=ev.clientY}}else if(st=='play'&&!frozen)cv.requestPointerLock()});
@@ -174,6 +182,11 @@ cv.addEventListener('pointermove',ev=>{if(document.pointerLockElement)look(ev.mo
 const rel=ev=>{if(ev.pointerId===tid)tid=null};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);
 document.querySelectorAll('#tc [data-k]').forEach(b=>{const k=b.dataset.k,dn=ev=>{ev.preventDefault();keys[k]=1},up=()=>keys[k]=0;b.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,up))});
 $('bu').addEventListener('pointerdown',ev=>{ev.preventDefault();if(st=='play'&&!frozen)use()});$('bl').addEventListener('pointerdown',ev=>{ev.preventDefault();light()});
+let JX=0,JY=0,jid=null;const js=$('js'),jk=$('jk');
+const jm=ev=>{const r=js.getBoundingClientRect(),h=r.width/2;let dx=ev.clientX-(r.left+h),dy=ev.clientY-(r.top+h);const l=Math.hypot(dx,dy),m=Math.min(1,l/h);if(l>0){dx/=l;dy/=l}JX=m>.15?dx*m:0;JY=m>.15?dy*m:0;jk.style.transform='translate('+dx*m*h*.6+'px,'+dy*m*h*.6+'px)'};
+js.addEventListener('pointerdown',ev=>{ev.preventDefault();jid=ev.pointerId;js.setPointerCapture(ev.pointerId);jm(ev)});
+js.addEventListener('pointermove',ev=>{if(ev.pointerId===jid)jm(ev)});
+const jrel=ev=>{if(ev.pointerId===jid){jid=null;JX=JY=0;jk.style.transform=''}};js.addEventListener('pointerup',jrel);js.addEventListener('pointercancel',jrel);
 if('ontouchstart' in window||navigator.maxTouchPoints>0)$('tc').style.display='block';
 document.addEventListener('contextmenu',ev=>ev.preventDefault());
 

@@ -12,7 +12,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Comi
 #hint{bottom:175px;left:0;right:0;text-align:center;font-size:20px}
 #msg{top:28%;left:0;right:0;text-align:center;font-size:21px;padding:0 20px}
 .btn{background:#fff;color:#000;border:4px solid #000;font:inherit;font-size:19px;padding:10px 20px;border-radius:14px 4px 14px 4px;margin-top:10px;cursor:pointer;pointer-events:auto}
-#dlg{position:fixed;bottom:165px;left:4%;right:4%;background:#fff;color:#000;border:4px solid #000;border-radius:16px 4px 16px 4px;padding:12px 14px;font-size:17px;display:none;z-index:5;text-align:left}
+#dlg{position:fixed;top:22%;left:5%;right:5%;background:#fff;color:#000;border:4px solid #000;border-radius:16px 4px 16px 4px;padding:12px 14px;font-size:17px;display:none;z-index:20;text-align:left;pointer-events:auto}
 #dlg button{display:block;background:#000;color:#fff;border:0;font:inherit;padding:10px 14px;margin-top:10px;border-radius:8px;width:100%;font-size:17px}
 #fade{inset:0;background:#000;opacity:0;transition:opacity .6s;display:flex;align-items:center;justify-content:center;font-size:38px;z-index:3}
 #hide{inset:0;display:none;z-index:2;background:linear-gradient(90deg,#000 26%,#0000 26% 74%,#000 74%),repeating-linear-gradient(0deg,#000 0 18px,#0000 18px 26px)}
@@ -25,6 +25,7 @@ html,body{margin:0;height:100%;background:#000;overflow:hidden;font-family:"Comi
 #end{display:none;background:#000;z-index:9}#end h1{font-size:clamp(30px,8vw,60px);margin:6px}
 #kp{display:none;background:#000d;z-index:7}#kd{font-size:56px;letter-spacing:10px;margin-bottom:10px}#kk{display:grid;grid-template-columns:repeat(3,74px);gap:8px}#kk button{height:62px;font-size:26px}
 #tc{display:none}
+#js{position:fixed;left:22px;bottom:22px;width:150px;height:150px;border-radius:50%;border:4px solid #fff;background:#fff2;z-index:4;touch-action:none;pointer-events:auto}#jk{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:#fffb;border:4px solid #000;pointer-events:none}
 input{-webkit-user-select:text;user-select:text}#mp input{font:inherit;font-size:20px;padding:8px;border:4px solid #000;border-radius:10px 3px;text-align:center;margin:4px;width:230px;background:#fff;color:#000}#mp #rc{width:110px;text-transform:uppercase}#mp h2{margin:4px;font-size:34px}#mp p{font-size:14px;margin:8px}#mst{display:none}
 #tc button{position:fixed;z-index:4;pointer-events:auto;touch-action:none;background:#fff3;border:3px solid #fff;color:#fff;border-radius:50%;font:inherit;font-size:15px;width:66px;height:66px;padding:0}
 </style></head><body>
@@ -36,7 +37,7 @@ input{-webkit-user-select:text;user-select:text}#mp input{font:inherit;font-size
 <div id="dlg"></div>
 <div id="kp" class="full"><div id="kd">___</div><div id="kk"></div><button id="kx" class="btn">CLOSE</button></div>
 <div id="tc">
-<button data-k="fw" style="left:84px;bottom:150px">▲</button><button data-k="lt" style="left:14px;bottom:82px">◀</button><button data-k="rt" style="left:154px;bottom:82px">▶</button><button data-k="bk" style="left:84px;bottom:14px">▼</button>
+<div id="js"><i id="jk"></i></div>
 <button data-k="jump" style="right:14px;bottom:100px">JUMP</button><button data-k="run" style="right:90px;bottom:14px">RUN</button><button id="bu" style="right:14px;bottom:14px;background:#fff6">USE</button><button id="bl" style="right:100px;bottom:100px">💡</button>
 </div>
 <div id="scare" class="full"><img id="sf" alt=""><button id="retry" class="btn">TRY AGAIN</button></div>
