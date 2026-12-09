@@ -1,4 +1,5 @@
 'use strict';
+document.exitPointerLock=document.exitPointerLock||(()=>{});Element.prototype.requestPointerLock=Element.prototype.requestPointerLock||function(){};
 const T=THREE,$=id=>document.getElementById(id),PI=Math.PI,H4=[[1,0],[-1,0],[0,1],[0,-1]];let rnd=Math.random;
 const mul=a=>()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296},shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
 const R=new T.WebGLRenderer({antialias:true,canvas:$('c')});R.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -54,7 +55,7 @@ const obj=t=>$('obj').textContent='▶ '+t,fade=(o,t)=>{$('fade').style.opacity=
 function msg(t,ms=2800){$('msg').textContent=t;clearTimeout(mt);mt=setTimeout(()=>$('msg').textContent='',ms)}
 let ch=null,dT=0;
 function say(w,t,b,cb,ms){const d=$('dlg');clearTimeout(dT);d.innerHTML='<b>'+w+':</b> '+t;d.style.display='block';
- if(b){frozen=1;document.exitPointerLock();let u=0;const go=()=>{if(u)return;u=1;ch=null;clearTimeout(dT);d.style.display='none';frozen=0;if(!('ontouchstart' in window))$('c').requestPointerLock();cb()};ch=go;dT=setTimeout(()=>{if(u)return;d.innerHTML+='<br><b>You:</b> '+b;dT=setTimeout(go,2800)},2200)}
+ if(b){frozen=1;document.exitPointerLock();let u=0;const k=document.createElement('button');k.textContent='▶ '+b;const go=()=>{if(u)return;u=1;ch=null;d.style.display='none';frozen=0;if(!('ontouchstart' in window))$('c').requestPointerLock();cb()};k.onclick=go;d.appendChild(k);ch=go}
  else dT=setTimeout(()=>d.style.display='none',ms||4000)}
 function clr(){if(W)S.remove(W);W=new T.Group();S.add(W);items=[];col=[];e=null;car=null;hid=null;$('hide').style.display='none'}
 const sol=(x,z)=>{const r=grid[Math.floor(z/4)];return !r||r[Math.floor(x/4)]!==0};
@@ -84,7 +85,7 @@ function vUpd(dt,t){
  if(vs==0&&Math.hypot(p.x,p.z+34)<3.6)act={t:'Fetch water',f:()=>{vs=1;wellT=0}};
  if(vs==1){wellT+=dt;$('msg').textContent='Hauling water... '+Math.min(100,Math.round(wellT/2.5*100))+'%';
   if(wellT>2.5){vs=2;$('msg').textContent='';e.visible=true;e.position.set(p.x+Math.sin(yaw)*3.2,0,p.z+Math.cos(yaw)*3.2);face(e,p.x,p.z);tone(60,1.2,'sawtooth',.2,40);
-   say('Edu','Kuya, bakit po kayo nasa labas ngayong gabi?','Nagpaparefil lang po ng tubig.',()=>{vs=3;away=6;const l=Math.hypot(e.position.x-p.x,e.position.z-p.z)||1;ad={x:(e.position.x-p.x)/l,z:(e.position.z-p.z)/l};obj('Go home. Quickly.')})}}
+   frozen=1;say('Edu','Kuya, bakit po kayo nasa labas ngayong gabi?',0,0,3400);setTimeout(()=>say('Ikaw','Nagpaparefil lang po ng tubig.',0,0,2600),3400);setTimeout(()=>{frozen=0;vs=3;away=6;const l=Math.hypot(e.position.x-p.x,e.position.z-p.z)||1;ad={x:(e.position.x-p.x)/l,z:(e.position.z-p.z)/l};obj('Go home. Quickly.')},6200)}}
  if(vs==2){e.anim(t,0);const ty=Math.atan2(-(e.position.x-p.x),-(e.position.z-p.z));let d=ty-yaw;d=Math.atan2(Math.sin(d),Math.cos(d));yaw+=d*Math.min(1,dt*5)}
  if(away>0){away-=dt;e.position.x+=ad.x*2.4*dt;e.position.z+=ad.z*2.4*dt;face(e,e.position.x+ad.x,e.position.z+ad.z);e.anim(t,1);if(away<=0)e.visible=false}
  if(vs==3&&p.z>-16){vs=4;car=mkCar();car.position.set(p.x,0,p.z-65);W.add(car);tone(70,2.2,'sawtooth',.25,170);obj('RUN!')}
@@ -169,7 +170,7 @@ function upd(dt,t){act=null;
  if(hid)act={t:'Leave locker',f:use};
  $('hint').textContent=act&&!frozen?'[E] '+act.t:'';$('sb').style.width=stam+'%';$('bb').style.width=bat+'%';$('bu').style.background=act?'#fffc':'#fff6'}
 let last=performance.now();
-function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);last=n;if(st=='play')upd(dt,n/1000);R.render(S,C)}
+function loop(n){requestAnimationFrame(loop);const dt=Math.min(.05,(n-last)/1000);last=n;if(st=='play'){try{upd(dt,n/1000)}catch(x){console.error(x)}}R.render(S,C)}
 
 /* ---------- input ---------- */
 const KM={KeyW:'fw',ArrowUp:'fw',KeyS:'bk',ArrowDown:'bk',KeyA:'lt',ArrowLeft:'lt',KeyD:'rt',ArrowRight:'rt',ShiftLeft:'run',ShiftRight:'run',Space:'jump'};
@@ -177,7 +178,7 @@ const light=()=>{if(bat>0)on=on?0:1};
 addEventListener('keydown',ev=>{if(ch&&(ev.code=='Enter'||ev.code=='Digit1'))ch();if(KM[ev.code]){keys[KM[ev.code]]=1;ev.preventDefault()}if(st=='play'&&!frozen){if(ev.code=='KeyE')use();if(ev.code=='KeyF')light()}});
 addEventListener('keyup',ev=>{if(KM[ev.code])keys[KM[ev.code]]=0});addEventListener('blur',()=>{for(const k in keys)keys[k]=0});
 const look=(dx,dy)=>{if(frozen)return;yaw-=dx;pitch=Math.max(-1.4,Math.min(1.4,pitch-dy))};let tid=null,lx=0,ly=0;const cv=$('c');
-cv.addEventListener('pointerdown',ev=>{if(ev.pointerType=='touch'){if(tid===null){tid=ev.pointerId;lx=ev.clientX;ly=ev.clientY}}else if(st=='play'&&!frozen)cv.requestPointerLock()});
+cv.addEventListener('pointerdown',ev=>{if(ev.pointerType=='touch'||!('pointerLockElement' in document)){if(tid===null){tid=ev.pointerId;lx=ev.clientX;ly=ev.clientY}}else if(st=='play'&&!frozen)cv.requestPointerLock()});
 cv.addEventListener('pointermove',ev=>{if(document.pointerLockElement)look(ev.movementX*.0025,ev.movementY*.0025);else if(ev.pointerId===tid){look((ev.clientX-lx)*.006,(ev.clientY-ly)*.006);lx=ev.clientX;ly=ev.clientY}});
 const rel=ev=>{if(ev.pointerId===tid)tid=null};cv.addEventListener('pointerup',rel);cv.addEventListener('pointercancel',rel);
 document.querySelectorAll('#tc [data-k]').forEach(b=>{const k=b.dataset.k,dn=ev=>{ev.preventDefault();keys[k]=1},up=()=>keys[k]=0;b.addEventListener('pointerdown',dn);['pointerup','pointercancel','pointerleave'].forEach(n=>b.addEventListener(n,up))});
@@ -188,7 +189,7 @@ js.addEventListener('pointerdown',ev=>{ev.preventDefault();jid=ev.pointerId;js.s
 js.addEventListener('pointermove',ev=>{if(ev.pointerId===jid)jm(ev)});
 const jrel=ev=>{if(ev.pointerId===jid){jid=null;JX=JY=0;jk.style.transform=''}};js.addEventListener('pointerup',jrel);js.addEventListener('pointercancel',jrel);
 if('ontouchstart' in window||navigator.maxTouchPoints>0)$('tc').style.display='block';
-document.addEventListener('contextmenu',ev=>ev.preventDefault());
+document.addEventListener('contextmenu',ev=>ev.preventDefault());document.addEventListener('gesturestart',ev=>ev.preventDefault());document.addEventListener('touchmove',ev=>{if(!ev.target.closest('input'))ev.preventDefault()},{passive:false});
 
 /* ---------- multiplayer ---------- */
 const net=m=>{if(NET.on&&NET.ws&&NET.ws.readyState==1)NET.ws.send(JSON.stringify(m))},mps=$('mps');
@@ -226,7 +227,7 @@ $('mbk').onclick=()=>{if(NET.ws)NET.ws.close();NET.on=0;NET.host=0;$('mp').style
 
 /* ---------- start ---------- */
 $('go').textContent='START';$('mpb').disabled=false;const jr=new URLSearchParams(location.search).get('room');if(jr){$('rc').value=jr.slice(0,4).toUpperCase();$('menu').style.display='none';$('mp').style.display='flex'}
-function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=46;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start()}catch(x){}}
+function initAudio(){if(AC){AC.resume&&AC.resume();return}try{AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume&&AC.resume();const o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=46;g.gain.value=.06;o.connect(g);g.connect(AC.destination);o.start()}catch(x){}}
 $('go').onclick=()=>{initAudio(); $('menu').style.display='none';village();st='play';obj('Get water from the well (straight down the road)');
  say('Mama','Anak, kumuha ka muna ng tubig sa balon. Ubos na ang tubig natin!',0,0,6000);if(!('ontouchstart' in window))cv.requestPointerLock()};
 requestAnimationFrame(loop);
